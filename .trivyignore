@@ -1,0 +1,8 @@
+# Trivy reads this file from the repo root (image.yml and image-rescan.yml check it out).
+# Every entry needs a reason and an expiry: once exp: passes the gate fails again.
+
+# cross-spawn 7.0.6 bundled inside pnpm 10.34.x itself (corepack cache in the tools
+# image), not one of our dependencies; no pnpm 10 release ships >=7.1.0 yet. The
+# flaw is command injection when spawning Windows batch files; the image is Linux.
+# Drop this once pnpm bundles cross-spawn >=7.1.0 (or we move to pnpm 11).
+CVE-2026-137199 exp:2027-03-04
