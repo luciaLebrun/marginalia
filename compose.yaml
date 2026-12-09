@@ -6,7 +6,7 @@
 services:
   db:
     # Same major as Neon production (18), so its dumps restore without a downgrade.
-    image: mirror.gcr.io/library/postgres:18-alpine
+    image: mirror.gcr.io/library/postgres:19-alpine
     restart: unless-stopped
     environment:
       POSTGRES_DB: marginalia
