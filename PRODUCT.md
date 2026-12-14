@@ -124,6 +124,11 @@ rather than compete with it.
   and, on Android, shared to: a book shared from another app opens its page
   here, or a search for it, so capture starts one step closer to the book.
   There is no offline mode; the diary still reads from the database.
+- **A year in review.** A private page per year, counted from the reader's
+  own diary: books, pages where the book has a count, the spread of ratings,
+  the months drawn as the year's books, and the books rated highest. Private
+  like Margins — never on the profile, never a feed, never compared with
+  anyone else's year.
 
 ## Brand Commitments
 
