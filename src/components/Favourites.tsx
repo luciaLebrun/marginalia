@@ -98,8 +98,11 @@ export function Favourites({
 
 const FRAME = "flex flex-1 flex-col border border-rule bg-paper max-sm:border-0 max-sm:bg-transparent";
 
-/** A shelf cell at favourite scale: colour, jacket, and the title as its record. */
-function FavouriteCell({
+/**
+ * A shelf cell at favourite scale: colour, jacket, and the title as its record.
+ * Also the year in review's "Rated highest" cell (MRG-126).
+ */
+export function FavouriteCell({
   book,
   linked,
   describedBy,

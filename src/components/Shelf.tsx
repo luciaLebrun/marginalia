@@ -14,6 +14,24 @@ import { groupShelf, type ShelfOrder } from "@/lib/diary";
  * signature rather than as a hole. Two columns at 360, six at 1440, whole-cell
  * repack, chronology running down. See .shelf-grid in globals.css.
  */
+/**
+ * Where a group's name leads, if anywhere: an author to their search, a year
+ * on the reader's own diary to its review. `canLog` is what marks the diary
+ * as the reader's own; the dev harness links to its own year harness.
+ */
+function groupHref(
+  group: { label: string; rest?: boolean },
+  by: ShelfOrder,
+  path: string,
+  linkBooks: boolean,
+  canLog: boolean,
+): string | undefined {
+  if (group.rest || !linkBooks) return undefined;
+  if (by === "author") return authorSearchHref(group.label);
+  if (by === "year" && canLog) return `${path.startsWith("/dev/") ? "/dev" : ""}/year/${group.label}`;
+  return undefined;
+}
+
 export function Shelf({
   entries,
   by = "year",
@@ -56,8 +74,10 @@ export function Shelf({
               year={group.label}
               count={group.entries.length}
               rest={group.rest}
-              // Search is signed-in only, like the book page.
-              href={by === "author" && !group.rest && linkBooks ? authorSearchHref(group.label) : undefined}
+              // Search is signed-in only, like the book page. A year opens its
+              // review (MRG-126), which is private: on the reader's own diary only.
+              href={groupHref(group, by, path, linkBooks, canLog)}
+              hrefLabel={by === "year" && !group.rest && canLog ? `${group.label}, year in review` : undefined}
             />
             <div className="shelf-grid">
               {/* Capture belongs to the chronology. Author and Category are
