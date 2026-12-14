@@ -117,6 +117,14 @@ the book, not to a read. Margins are **private**, like the to-read list: never
 shown on the profile and never a feed. On the phone, Margins takes the bottom
 bar's slot that Search held; search stays reachable through Log.
 
+Confirmed with the user on 2026-12-14: additions that serve the record
+rather than compete with it.
+
+- **Installing the app.** Marginalia can be added to a phone's home screen
+  and, on Android, shared to: a book shared from another app opens its page
+  here, or a search for it, so capture starts one step closer to the book.
+  There is no offline mode; the diary still reads from the database.
+
 ## Brand Commitments
 
 The name **Marginalia** — the notes a reader writes in a book's margins — was

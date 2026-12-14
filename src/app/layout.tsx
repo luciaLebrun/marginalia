@@ -16,6 +16,10 @@ const archivo = Archivo({
 export const metadata: Metadata = {
   title: "Marginalia",
   description: "A reading diary. Log a book, rate it, review it.",
+  applicationName: "Marginalia",
+  // Added to an iPhone's home screen (MRG-125), the page runs full screen and
+  // under the status bar, as the phone's night ground already expects.
+  appleWebApp: { capable: true, title: "Marginalia", statusBarStyle: "black-translucent" },
 };
 
 /** Edge to edge on a phone, so the night ground runs under the notch and the
