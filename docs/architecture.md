@@ -130,6 +130,8 @@ we do not own.
 | `/@[username]` | Profile: cover grid of latest reads. |
 | `/@[username]/log/[id]` | Review permalink. |
 | `/settings` | Name, handle, bio; invitations; sign out; delete account. |
+| `/share` | The installed app's share target: redirects a shared book link to its page, shared words to a search (MRG-125). |
+| `/manifest.webmanifest` | Web app manifest, from `src/app/manifest.ts` (MRG-125). |
 | `/dev/*` | Development harnesses. `notFound()` outside development. |
 
 There are deliberately no `/signin` and `/signup` routes. A signed-out visitor
